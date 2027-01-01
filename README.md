@@ -2,9 +2,11 @@
 
 An animated horror lock screen for Hyprland, made with [Quickshell](https://quickshell.org). It watches you type, and it doesn't like wrong passwords.
 
-![A wrong password in the corridor](docs/media/scare.webp)
-
 > **Warning:** it has sudden scares, loud sounds and flashing pictures (never more than three flashes a second). The sounds can be turned off, the scares can't.
+
+![The lock screen in action: the corridor, the thing, the eye and the horizon](docs/media/lockscreen.webp)
+
+[Watch it sharper, as a video (26 seconds, no sound)](https://github.com/YUVARAJ-R-ai/hyprland-horror-lockscreen/raw/main/docs/media/lockscreen.mp4)
 
 ## The designs
 
@@ -86,4 +88,4 @@ This is one part of [Enma](https://github.com/YUVARAJ-R-ai/enma-hyprland), a com
 
 ## Licence
 
-No licence is chosen yet. Until then you may read and try the code, but not reuse or republish it.
+[MIT](LICENSE): use it, change it and build on it. Keep the copyright notice.
