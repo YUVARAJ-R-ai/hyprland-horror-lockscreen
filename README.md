@@ -4,9 +4,9 @@ An animated horror lock screen for Hyprland, made with [Quickshell](https://quic
 
 > **Warning:** it has sudden scares, loud sounds and flashing pictures (never more than three flashes a second). The sounds can be turned off, the scares can't.
 
-![The lock screen in action: the corridor, the thing, the eye and the horizon](docs/media/lockscreen.webp)
+[![Somebody comes closer with every letter](https://raw.githubusercontent.com/YUVARAJ-R-ai/enma-hyprland/gallery/films/lock-corridor.avif)](https://raw.githubusercontent.com/YUVARAJ-R-ai/enma-hyprland/gallery/films/lock-corridor-full.avif)
 
-[Watch it sharper, as a video (26 seconds, no sound)](https://github.com/YUVARAJ-R-ai/hyprland-horror-lockscreen/raw/main/docs/media/lockscreen.mp4)
+**[All designs in the gallery](https://github.com/YUVARAJ-R-ai/enma-hyprland/blob/gallery/FILMS.md#the-lock-screen)**. The film of a [wrong password](https://raw.githubusercontent.com/YUVARAJ-R-ai/enma-hyprland/gallery/films/wrong-password-full.avif) is the scary one.
 
 ## The designs
 
@@ -14,10 +14,14 @@ Press **Tab** on the lock screen for the next one, **Shift+Tab** for the one bef
 
 | | |
 |---|---|
-| ![The corridor](docs/media/corridor.webp) **The corridor.** Somebody stands at the end. Each letter brings them closer. | ![The thing](docs/media/thing.webp) **The thing.** Liquid metal that slowly becomes a face while you type. |
-| ![The eye](docs/media/eye.webp) **The eye.** It looks at your mouse, and you can see who is mirrored in it. | ![The horizon](docs/media/horizon.webp) **The horizon.** A black hole that pulls at the clock. |
+| [![The thing](https://raw.githubusercontent.com/YUVARAJ-R-ai/enma-hyprland/gallery/films/lock-thing-small.avif)](https://raw.githubusercontent.com/YUVARAJ-R-ai/enma-hyprland/gallery/films/lock-thing-full.avif)<br>**The thing.** Liquid metal that slowly becomes a face while you type. | [![The eye](https://raw.githubusercontent.com/YUVARAJ-R-ai/enma-hyprland/gallery/films/lock-eye-small.avif)](https://raw.githubusercontent.com/YUVARAJ-R-ai/enma-hyprland/gallery/films/lock-eye-full.avif)<br>**The eye.** It looks at your mouse, and you can see who is mirrored in it. |
+| [![The horizon](https://raw.githubusercontent.com/YUVARAJ-R-ai/enma-hyprland/gallery/films/lock-horizon-small.avif)](https://raw.githubusercontent.com/YUVARAJ-R-ai/enma-hyprland/gallery/films/lock-horizon-full.avif)<br>**The horizon.** A black hole that pulls at the clock. | [![The corridor](https://raw.githubusercontent.com/YUVARAJ-R-ai/enma-hyprland/gallery/screenshots/small/lock-corridor.webp)](https://raw.githubusercontent.com/YUVARAJ-R-ai/enma-hyprland/gallery/screenshots/lock-corridor.webp)<br>**The corridor.** Somebody stands at the end. Each letter brings them closer. |
 
-Three more designs need a picture of your own and only show inside Enma.
+Three more designs need a picture of your own and only show inside Enma:
+
+| | | |
+|---|---|---|
+| [![The stare](https://raw.githubusercontent.com/YUVARAJ-R-ai/enma-hyprland/gallery/screenshots/small/lock-stare.webp)](https://raw.githubusercontent.com/YUVARAJ-R-ai/enma-hyprland/gallery/screenshots/lock-stare.webp) | [![The signal](https://raw.githubusercontent.com/YUVARAJ-R-ai/enma-hyprland/gallery/screenshots/small/lock-signal.webp)](https://raw.githubusercontent.com/YUVARAJ-R-ai/enma-hyprland/gallery/screenshots/lock-signal.webp) | [![The cell](https://raw.githubusercontent.com/YUVARAJ-R-ai/enma-hyprland/gallery/screenshots/small/lock-cell.webp)](https://raw.githubusercontent.com/YUVARAJ-R-ai/enma-hyprland/gallery/screenshots/lock-cell.webp) |
 
 - **A wrong password:** everything goes black, then it hits. It gets worse with each mistake in a row.
 - **The right password:** the design opens onto your desktop.
