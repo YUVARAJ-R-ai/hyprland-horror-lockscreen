@@ -7,7 +7,7 @@ import qs.services.hunter
 import "gate.js" as G
 
 // The Gate's face (spec 5.6): time, Hunter level and rank, quests left, the kanji of the day with
-// its reading and meaning, the password line, and a fingerprint ring when enabled. Left of it, the
+// its reading and meaning, the password line, and a fingerprint sign when enabled. Left of it, the
 // look: `Painted.qml` (painted once, then still) or `GateScene.qml` (3D). Any look may fail; the form stays.
 Item {
     id: root
@@ -27,9 +27,11 @@ Item {
     property string _pw: ""
     // Fingerprint attempts this lock; a reader that fails at once (nothing enrolled) must not spin.
     property int fpTries: 0
+    property double fpSince: 0
+    property string finger: ""       // what the fingerprint sign shows: "" (off) | ready | wrong | none
     property int fails: 0             // wrong passwords in a row; the night look gets worse with each
     readonly property int typed: field.text.length
-    readonly property string note: slow ? "Still checking your password." : busy ? "Checking…" : capsLock ? (status + " Caps Lock is on.").trim() : status || (fp.active && fp.message ? fp.message : "")
+    readonly property string note: slow ? "Still checking your password." : busy ? "Checking…" : capsLock ? (status + " Caps Lock is on.").trim() : status || (fp.active && fp.messageIsError ? fp.message : "")
     // The night look shows time and password in its own way. If it doesn't come up, the plain form is there.
     readonly property bool night: look === "NightFace.qml" && (art.status === Loader.Ready && art.item ? art.item.ok : art.status !== Loader.Error && !lateLook)
     property bool lateLook: false
@@ -50,7 +52,7 @@ Item {
     onLockedChanged: {
         status = ""
         field.text = ""
-        if (locked) { fpTries = 0; field.forceActiveFocus(); if (Paths.inHyprland) caps.running = true; if (opts.fingerprint === true) tryFinger() }
+        if (locked) { fpTries = 0; field.forceActiveFocus(); if (Paths.inHyprland) caps.running = true; finger = ""; if (opts.fingerprint === true) tryFinger() }
         else { if (fp.active) fp.abort() }
     }
 
@@ -70,14 +72,18 @@ Item {
     function changeLook(step) { if (picture && picture.change) picture.change(step) }
     Timer { interval: 2000; running: root.locked; onTriggered: root.lateLook = true }
 
-    function tryFinger() { if (fpTries >= 3 || !locked) return; fpTries++; fp.start() }
+    function tryFinger() { if (fpTries >= 3 || !locked) return; fpTries++; fpSince = Date.now(); if (finger !== "none") finger = "ready"; fp.start() }
+    // An answer within a second isn't from a touch: no finger is saved, or there is no sensor.
+    function fingerFailed() { finger = Date.now() - fpSince < 1000 ? "none" : "wrong"; retry.restart() }
+    Timer { id: calm; interval: 1500; onTriggered: if (root.finger === "wrong" && fp.active) root.finger = "ready" }
 
     PamContext {
         id: fp
         config: root.opts.fpService || "os-rise-fp"
         configDirectory: root.opts.pamDir || "/etc/pam.d"
-        onCompleted: result => { if (result === PamResult.Success) root.unlocked(false); else retry.restart() }
-        onError: err => retry.restart()
+        onCompleted: result => { if (result === PamResult.Success) root.unlocked(false); else root.fingerFailed() }
+        onError: err => root.fingerFailed()
+        onPamMessage: { root.finger = messageIsError ? "wrong" : "ready"; if (messageIsError) calm.restart() }   // a wrong touch: it goes on listening
     }
 
     // The picture is only decoration: it loads on its own, and nothing below depends on it.
@@ -158,14 +164,11 @@ Item {
                     Keys.onReleased: event => { if (event.key === Qt.Key_CapsLock) caps.running = true }
                     Text { textFormat: Text.PlainText; visible: !field.text; anchors.verticalCenter: parent.verticalCenter; text: root.busy ? "Checking…" : "Password"; font.family: form.face; font.variableAxes: form.axes; font.pixelSize: 24 * form.u; color: Qt.alpha(Theme.base.paper, 0.6) }
                 }
-                Rectangle {   // fingerprint ring
+                FingerSign {
                     id: ring
-                    visible: root.opts.fingerprint === true
+                    visible: root.finger !== ""
                     anchors { right: parent.right; verticalCenter: parent.verticalCenter }
-                    width: 34; height: 34; radius: 17
-                    color: "transparent"
-                    border.color: fp.active ? Theme.base.you : Qt.alpha(Theme.base.paper, 0.3)
-                    border.width: 2
+                    state_: root.finger
                 }
             }
             Text {

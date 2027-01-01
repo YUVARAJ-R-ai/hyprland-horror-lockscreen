@@ -64,7 +64,12 @@ Item {
             }
         }
     }
-    component Note: T { text: root.note; color: root.alarm ? Qt.tint(Theme.base.you, Qt.alpha(Theme.base.hotFg, 0.45)) : Qt.alpha(Theme.base.paper, 0.72) }
+    component Note: Row {
+        property alias font: words.font
+        spacing: root.small * 0.7
+        FingerSign { visible: state_ !== ""; state_: root.gate ? root.gate.finger : ""; size: root.small * 2.1; anchors.verticalCenter: parent.verticalCenter }
+        T { id: words; anchors.verticalCenter: parent.verticalCenter; text: root.note; color: root.alarm ? Qt.tint(Theme.base.you, Qt.alpha(Theme.base.hotFg, 0.45)) : Qt.alpha(Theme.base.paper, 0.72) }
+    }
 
     // The stare: the time stands behind the blood.
     T {
