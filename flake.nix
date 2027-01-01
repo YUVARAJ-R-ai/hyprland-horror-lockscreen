@@ -8,7 +8,7 @@
     pkgs = nixpkgs.legacyPackages.x86_64-linux;
   in {
     packages.x86_64-linux.default = pkgs.writeShellApplication {
-      name = "os-rise-lock";
+      name = "hyprland-horror-lockscreen";
       runtimeInputs = [pkgs.quickshell pkgs.pipewire pkgs.hyprland];
       text = ''
         export QML_IMPORT_PATH=${pkgs.qt6.qtquick3d}/lib/qt-6/qml

@@ -1,5 +1,5 @@
 pragma Singleton
 import Quickshell
 
-// Only in OS Rise.
+// Only in Enma.
 Singleton { property bool away: false; readonly property var device: null }

@@ -3,11 +3,11 @@ import QtQuick
 import Quickshell
 import Quickshell.Io
 
-// The defaults come from modules/gate/module.json; what you change is kept in ~/.config/os-rise-lock/settings.json,
+// The defaults come from modules/gate/module.json; what you change is kept in ~/.config/hyprland-horror-lockscreen/settings.json,
 // for example {"design": "eye", "scareSound": false}.
 Singleton {
     id: root
-    readonly property string dir: (Quickshell.env("XDG_CONFIG_HOME") || Quickshell.env("HOME") + "/.config") + "/os-rise-lock"
+    readonly property string dir: (Quickshell.env("XDG_CONFIG_HOME") || Quickshell.env("HOME") + "/.config") + "/hyprland-horror-lockscreen"
     property var own: ({})
     readonly property var options: {
         const o = {}, d = JSON.parse(manifest.text()).options
