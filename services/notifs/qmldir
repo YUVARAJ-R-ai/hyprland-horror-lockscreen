@@ -1,0 +1,2 @@
+module Notifs
+singleton Notifs 1.0 Notifs.qml

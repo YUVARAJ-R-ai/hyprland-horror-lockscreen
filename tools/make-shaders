@@ -1,0 +1,10 @@
+#!/usr/bin/env bash
+# Builds every .frag of the lock screen's designs. Run it after a change; the .qsb files are kept in the repo.
+#   tools/make-shaders [path/to/qsb]     (qsb is in nixpkgs#qt6.qtshadertools)
+set -euo pipefail
+cd "$(dirname "$0")/.."; [ ! -d shell ] || cd shell   # inside OS Rise, or the repo of its own
+cd modules/gate/shaders
+for f in pack stare signal cellwall cell eye horizon corridor thing; do
+  "${1:-qsb}" --glsl "300 es,330" -o "$f.frag.qsb" "$f.frag" & pids+=($!)
+done
+for p in "${pids[@]}"; do wait "$p"; done

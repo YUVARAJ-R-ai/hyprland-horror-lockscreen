@@ -1,0 +1,8 @@
+module Core
+singleton Theme 1.0 Theme.qml
+singleton Settings 1.0 Settings.qml
+singleton Worlds 1.0 Worlds.qml
+singleton Sounds 1.0 Sounds.qml
+singleton Paths 1.0 Paths.qml
+singleton Bus 1.0 Bus.qml
+Shortcut 1.0 Shortcut.qml

@@ -1,0 +1,2 @@
+module Phone
+singleton Phone 1.0 Phone.qml

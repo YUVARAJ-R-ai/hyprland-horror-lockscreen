@@ -1,0 +1,2 @@
+module Hunter
+singleton Hunter 1.0 Hunter.qml

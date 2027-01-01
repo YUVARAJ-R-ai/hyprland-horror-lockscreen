@@ -1,0 +1,18 @@
+{
+  "id": "gate",
+  "kind": "surface",
+  "label": "The Gate (lock screen)",
+  "variants": {"night": "NightGate.qml", "painted": "Gate.qml", "scene": "SceneGate.qml"},
+  "default": "night",
+  "preload": true,
+  "options": {
+    "design": {"type": "enum", "default": "corridor", "choices": ["stare", "signal", "cell", "eye", "horizon", "corridor", "thing"], "label": "Design of the night look (Tab changes it on the lock screen)"},
+    "scareSound": {"type": "bool", "default": true, "label": "A wrong password also makes a sound"},
+    "entry": {"type": "bool", "default": true, "label": "Entry: the lock picture leaves in the world's own way"},
+    "embers": {"type": "int", "default": 18, "label": "Embers per second (3D scene)", "min": 0, "max": 60, "step": 2, "unit": ""},
+    "pamService": {"type": "string", "default": "login", "label": "PAM service for the password"},
+    "pamDir": {"type": "string", "default": "/etc/pam.d", "label": "PAM config folder"},
+    "fingerprint": {"type": "bool", "default": false, "label": "Fingerprint ring (needs fprintd and patch 08)"},
+    "fpService": {"type": "string", "default": "os-rise-fp", "label": "PAM service for the fingerprint"}
+  }
+}
